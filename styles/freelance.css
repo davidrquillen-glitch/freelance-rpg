@@ -1,0 +1,216 @@
+/* FreeLance RPG sheet styles */
+.freelance-wrap, .freelance-wrap * { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; min-width: 0 !important; max-width: 100% !important; }
+.freelance-wrap .custom-system-rich-content, .freelance-wrap prose-mirror, .freelance-wrap .editor-content { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+.freelance-wrap.custom-system-label-root { flex-wrap: wrap !important; }
+.freelance-portrait-thumb { cursor: pointer; }
+/* Rich-text formatting/editor icons: keep normal view clean.
+   Template builder: CSB appends a fa-paragraph icon to each textArea
+   placeholder (the checkbox glyph is stripped in cleanTemplateDisplay);
+   clicking the component still opens its config, so hide the icon.
+   Character sheets: Foundry's toggled prose-mirror edit button is the
+   only way into the editor, so it stays — subtle and small on hover or
+   keyboard focus-within, full strength when pointed at directly. */
+.freelance-wrap.custom-system-text-area > i.fa-paragraph { display: none !important; }
+.freelance-wrap prose-mirror button.toggle { opacity: 0.45; transform: scale(0.85); transform-origin: top right; }
+.freelance-wrap prose-mirror:hover button.toggle:enabled,
+.freelance-wrap prose-mirror:focus-within button.toggle:enabled { display: block; }
+.freelance-wrap prose-mirror button.toggle:hover,
+.freelance-wrap prose-mirror button.toggle:focus-visible { opacity: 1; }
+
+.freelance-bar-actions { display:flex; flex-wrap:wrap; gap:4px; align-items:center; padding:6px; margin:4px 0; background:rgba(0,0,0,0.35); border:1px solid #c9a227; border-radius:6px; position:sticky; top:0; z-index:50; }
+.freelance-bar-actions button { flex:1 1 auto; cursor:pointer; padding:3px 7px; font-size:12px; line-height:1.3; }
+.freelance-bulk-status { flex:1 1 100%; font-size:12px; text-align:center; }
+.freelance-bulk-status.over { color:#ff6b6b; font-weight:bold; }
+/* Edit/lock slider (David, Dec 11, 2026): locked = play (portrait popout,
+   fields disabled, bar buttons + rolls live); unlocked = Editing (fields
+   enabled, portrait click / Set Portrait opens the file picker). */
+.freelance-lock-toggle { display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-left:auto; font-size:12px; font-weight:bold; user-select:none; }
+.freelance-lock-toggle input { display:none; }
+.freelance-lock-slider { position:relative; width:38px; height:20px; flex:0 0 38px; border-radius:20px; background:#555; border:1px solid #c9a227; transition:background .2s; }
+.freelance-lock-slider::after { content:''; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#ddd; transition:left .2s; }
+.freelance-lock-toggle input:checked + .freelance-lock-slider { background:#2e7d32; }
+.freelance-lock-toggle input:checked + .freelance-lock-slider::after { left:20px; }
+.freelance-set-portrait[hidden] { display:none !important; }
+.freelance-sheet-locked input:not(.freelance-lock-input), .freelance-sheet-locked textarea, .freelance-sheet-locked select { opacity:0.75; }
+    .freelance-slot { border:1px solid rgba(201,162,39,0.55); border-radius:6px; padding:4px; margin:2px; background:rgba(0,0,0,0.25); }
+.freelance-slot input[type="text"] { width:100%; }
+.freelance-body-silhouette { text-align:center; opacity:0.75; font-size:28px; line-height:1.1; }
+.custom-tabs .item { cursor:pointer; padding:4px 14px; font-weight:bold; }
+.custom-tabs .item.active { color:#c9a227; text-decoration:underline; }
+/* CSB embedded-items folder (David, Dec 11, 2026): empty in FreeLance and
+   CSB recreates it on every GM ready, so deleting it does not stick.
+   Hide it in the Items sidebar only; folder/items data untouched.
+   GM unhide: localStorage.setItem('freelance-show-csb-folder','1') then
+   reload (remove the key to hide again), or call
+   window.__freelanceToggleCsbFolder(true) for this session. */
+.freelance-hidden-csb-folder { display:none !important; }
+/* Full sheet theme (David, Dec 14, 2026): navy/gold, readable.
+   Scoped by :has() to windows/sheets carrying FreeLance markers, so
+   Crown and every other world/sheet are untouched. Character and
+   creature sheets share the Awakened template, so both wear it. */
+.application:has(.freelance-wrap, .freelance-portrait-thumb),
+.window-app:has(.freelance-wrap, .freelance-portrait-thumb),
+.actor-v2:has(.freelance-wrap, .freelance-portrait-thumb),
+.custom-system-actor:has(.freelance-wrap, .freelance-portrait-thumb) {
+  --fl-navy-0:#081120; --fl-navy-1:#0b1626; --fl-navy-2:#101f38;
+  --fl-navy-3:#16283f; --fl-navy-4:#1d3350;
+  --fl-gold:#c9a227; --fl-gold-bright:#e6c65a; --fl-gold-dim:rgba(201,162,39,.45);
+  --fl-text:#f2e8cf; --fl-muted:#b8c4d4; --fl-input:#0d1b2e;
+}
+.application:has(.freelance-wrap, .freelance-portrait-thumb) .window-header,
+.window-app:has(.freelance-wrap, .freelance-portrait-thumb) .window-header {
+  background:linear-gradient(180deg,var(--fl-navy-3),var(--fl-navy-1)) !important;
+  color:var(--fl-gold-bright) !important; border-bottom:1px solid var(--fl-gold) !important;
+}
+.application:has(.freelance-wrap, .freelance-portrait-thumb) .window-content,
+.window-app:has(.freelance-wrap, .freelance-portrait-thumb) .window-content,
+.actor-v2:has(.freelance-wrap, .freelance-portrait-thumb),
+.custom-system-actor:has(.freelance-wrap, .freelance-portrait-thumb) {
+  background:radial-gradient(120% 90% at 50% 0%, var(--fl-navy-3) 0%, var(--fl-navy-1) 55%, var(--fl-navy-0) 100%) !important;
+  color:var(--fl-text) !important; font-size:14px; line-height:1.45;
+}
+.actor-v2:has(.freelance-wrap) header.sheet-header,
+.custom-system-actor:has(.freelance-wrap) header.sheet-header {
+  background:linear-gradient(180deg,rgba(29,51,80,.85),rgba(11,22,38,.65)) !important;
+  border:1px solid var(--fl-gold-dim) !important; border-radius:8px;
+  padding:8px; margin-bottom:6px;
+}
+.actor-v2:has(.freelance-wrap) header.sheet-header h1 input,
+.custom-system-actor:has(.freelance-wrap) header.sheet-header h1 input {
+  color:var(--fl-gold-bright) !important; background:transparent !important;
+  border:none !important; border-bottom:1px solid var(--fl-gold-dim) !important;
+  font-weight:700; letter-spacing:.02em;
+}
+.actor-v2:has(.freelance-wrap) .profile-img-container,
+.custom-system-actor:has(.freelance-wrap) .profile-img-container,
+.actor-v2:has(.freelance-wrap) img.profile-img,
+.custom-system-actor:has(.freelance-wrap) img.profile-img {
+  border:2px solid var(--fl-gold) !important; border-radius:8px !important;
+  background:var(--fl-navy-0) !important; box-shadow:0 0 14px rgba(201,162,39,.35);
+}
+.actor-v2:has(.freelance-wrap) nav.custom-tabs,
+.custom-system-actor:has(.freelance-wrap) nav.custom-tabs {
+  background:rgba(8,17,32,.75) !important; border-top:1px solid var(--fl-gold-dim) !important;
+  border-bottom:1px solid var(--fl-gold-dim) !important; border-radius:6px;
+}
+.actor-v2:has(.freelance-wrap) nav.custom-tabs .item,
+.custom-system-actor:has(.freelance-wrap) nav.custom-tabs .item {
+  color:var(--fl-muted) !important; padding:5px 16px; border-radius:999px;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:13px;
+}
+.actor-v2:has(.freelance-wrap) nav.custom-tabs .item:hover,
+.custom-system-actor:has(.freelance-wrap) nav.custom-tabs .item:hover { color:var(--fl-text) !important; }
+.actor-v2:has(.freelance-wrap) nav.custom-tabs .item.active,
+.custom-system-actor:has(.freelance-wrap) nav.custom-tabs .item.active {
+  color:var(--fl-navy-0) !important; background:linear-gradient(180deg,var(--fl-gold-bright),var(--fl-gold)) !important;
+  text-decoration:none !important; box-shadow:0 0 10px rgba(201,162,39,.45);
+}
+.actor-v2:has(.freelance-wrap) .custom-system-panel,
+.custom-system-actor:has(.freelance-wrap) .custom-system-panel {
+  background:rgba(22,40,63,.55); border:1px solid rgba(201,162,39,.22);
+  border-radius:8px; padding:6px; margin:4px 0;
+}
+.actor-v2:has(.freelance-wrap) .custom-system-label-title,
+.actor-v2:has(.freelance-wrap) .custom-system-panel-title,
+.actor-v2:has(.freelance-wrap) .custom-system-field-title,
+.actor-v2:has(.freelance-wrap) .custom-system-form-field-label,
+.custom-system-actor:has(.freelance-wrap) .custom-system-label-title,
+.custom-system-actor:has(.freelance-wrap) .custom-system-panel-title,
+.custom-system-actor:has(.freelance-wrap) .custom-system-field-title,
+.custom-system-actor:has(.freelance-wrap) .custom-system-form-field-label {
+  color:var(--fl-gold-bright) !important; font-weight:700;
+}
+.actor-v2:has(.freelance-wrap) label,
+.custom-system-actor:has(.freelance-wrap) label { color:var(--fl-text); }
+.actor-v2:has(.freelance-wrap) input[type="text"],
+.actor-v2:has(.freelance-wrap) input[type="number"],
+.actor-v2:has(.freelance-wrap) textarea,
+.actor-v2:has(.freelance-wrap) select,
+.custom-system-actor:has(.freelance-wrap) input[type="text"],
+.custom-system-actor:has(.freelance-wrap) input[type="number"],
+.custom-system-actor:has(.freelance-wrap) textarea,
+.custom-system-actor:has(.freelance-wrap) select {
+  background:var(--fl-input) !important; color:var(--fl-text) !important;
+  border:1px solid var(--fl-gold-dim) !important; border-radius:5px !important;
+  padding:3px 6px; font-size:14px; line-height:1.4;
+}
+.actor-v2:has(.freelance-wrap) input:focus,
+.actor-v2:has(.freelance-wrap) textarea:focus,
+.actor-v2:has(.freelance-wrap) select:focus,
+.custom-system-actor:has(.freelance-wrap) input:focus,
+.custom-system-actor:has(.freelance-wrap) textarea:focus,
+.custom-system-actor:has(.freelance-wrap) select:focus {
+  outline:2px solid var(--fl-gold) !important; outline-offset:0;
+  border-color:var(--fl-gold-bright) !important;
+}
+.actor-v2:has(.freelance-wrap) input:disabled,
+.actor-v2:has(.freelance-wrap) textarea:disabled,
+.custom-system-actor:has(.freelance-wrap) input:disabled,
+.custom-system-actor:has(.freelance-wrap) textarea:disabled {
+  color:#d8cfae !important; opacity:.85;
+}
+.actor-v2:has(.freelance-wrap) prose-mirror,
+.actor-v2:has(.freelance-wrap) .editor-content,
+.actor-v2:has(.freelance-wrap) .custom-system-rich-content,
+.custom-system-actor:has(.freelance-wrap) prose-mirror,
+.custom-system-actor:has(.freelance-wrap) .editor-content,
+.custom-system-actor:has(.freelance-wrap) .custom-system-rich-content {
+  background:var(--fl-input) !important; color:var(--fl-text) !important;
+  border:1px solid rgba(201,162,39,.3) !important; border-radius:6px;
+  padding:6px 8px; min-height:44px;
+}
+.actor-v2:has(.freelance-wrap) .freelance-bio prose-mirror,
+.actor-v2:has(.freelance-wrap) .freelance-bio .editor-content,
+.custom-system-actor:has(.freelance-wrap) .freelance-bio prose-mirror,
+.custom-system-actor:has(.freelance-wrap) .freelance-bio .editor-content { min-height:104px; }
+.actor-v2:has(.freelance-wrap) .freelance-bio-tall prose-mirror,
+.actor-v2:has(.freelance-wrap) .freelance-bio-tall .editor-content,
+.custom-system-actor:has(.freelance-wrap) .freelance-bio-tall prose-mirror,
+.custom-system-actor:has(.freelance-wrap) .freelance-bio-tall .editor-content { min-height:176px; }
+.actor-v2:has(.freelance-wrap) button,
+.custom-system-actor:has(.freelance-wrap) button {
+  background:linear-gradient(180deg,var(--fl-navy-4),var(--fl-navy-2)) !important;
+  color:var(--fl-gold-bright) !important; border:1px solid var(--fl-gold-dim) !important;
+  border-radius:6px !important; font-weight:600;
+}
+.actor-v2:has(.freelance-wrap) button:hover:not(:disabled),
+.custom-system-actor:has(.freelance-wrap) button:hover:not(:disabled) {
+  border-color:var(--fl-gold-bright) !important; color:#fff3cf !important;
+  box-shadow:0 0 8px rgba(201,162,39,.4);
+}
+.actor-v2:has(.freelance-wrap) .custom-system-meter,
+.custom-system-actor:has(.freelance-wrap) .custom-system-meter {
+  background:var(--fl-navy-0) !important; border:1px solid var(--fl-gold-dim) !important;
+  border-radius:999px !important; overflow:hidden; min-height:18px;
+}
+.actor-v2:has(.freelance-wrap) .custom-system-meter-fill,
+.custom-system-actor:has(.freelance-wrap) .custom-system-meter-fill {
+  background:linear-gradient(90deg,#8a6d14,var(--fl-gold),var(--fl-gold-bright)) !important;
+}
+.actor-v2:has(.freelance-wrap) .custom-system-meter-content,
+.custom-system-actor:has(.freelance-wrap) .custom-system-meter-content {
+  color:#fff8e1 !important; font-weight:700; text-shadow:0 1px 2px #000;
+}
+.actor-v2:has(.freelance-wrap) .custom-system-rollable,
+.actor-v2:has(.freelance-wrap) .custom-system-clickable,
+.custom-system-actor:has(.freelance-wrap) .custom-system-rollable,
+.custom-system-actor:has(.freelance-wrap) .custom-system-clickable { color:var(--fl-gold-bright) !important; cursor:pointer; }
+.actor-v2:has(.freelance-wrap) .custom-system-rollable:hover,
+.custom-system-actor:has(.freelance-wrap) .custom-system-rollable:hover { text-shadow:0 0 8px rgba(230,198,90,.8); }
+.actor-v2:has(.freelance-wrap) .freelance-bar-actions,
+.custom-system-actor:has(.freelance-wrap) .freelance-bar-actions {
+  background:rgba(8,17,32,.92) !important; border:1px solid var(--fl-gold) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);
+}
+.actor-v2:has(.freelance-wrap) .freelance-slot,
+.custom-system-actor:has(.freelance-wrap) .freelance-slot {
+  background:rgba(13,27,46,.85) !important; border:1px solid var(--fl-gold-dim) !important;
+}
+.actor-v2:has(.freelance-wrap) ::-webkit-scrollbar,
+.custom-system-actor:has(.freelance-wrap) ::-webkit-scrollbar { width:10px; height:10px; }
+.actor-v2:has(.freelance-wrap) ::-webkit-scrollbar-thumb,
+.custom-system-actor:has(.freelance-wrap) ::-webkit-scrollbar-thumb {
+  background:var(--fl-navy-4); border:1px solid var(--fl-gold-dim); border-radius:6px;
+}
+.actor-v2:has(.freelance-wrap) ::-webkit-scrollbar-track,
+.custom-system-actor:has(.freelance-wrap) ::-webkit-scrollbar-track { background:var(--fl-navy-0); }

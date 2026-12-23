@@ -1,0 +1,160 @@
+{
+  "id": "freelance-rpg",
+  "title": "FreeLance RPG",
+  "description": "It's not a game you play. It's a game where you play you. A thinking man's post-apocalyptic RPG for Foundry VTT. You play yourself: the party was at the GM's real house when the nukes fell, caught in a time-freeze bubble, and wakes 100-300 years later. Survive, thrive, become powerful. AI disclosure: the original concept is the designer's; everything built from that concept is co-developed with AI, and all graphics are AI-generated. Free / pay-what-you-want.",
+  "version": "0.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "OrmrDeck",
+      "url": "https://ormrdeck.com/freelance"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "custom-system-builder",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.2",
+          "verified": "6.1.2"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/freelance.js"
+  ],
+  "styles": [
+    "styles/freelance.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "freelance-gm-guide",
+      "label": "FreeLance Rulebook",
+      "path": "packs/freelance-gm-guide",
+      "type": "JournalEntry",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-creatures",
+      "label": "FreeLance Creatures",
+      "path": "packs/freelance-creatures",
+      "type": "Actor",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-macros",
+      "label": "FreeLance Macros",
+      "path": "packs/freelance-macros",
+      "type": "Macro",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-household",
+      "label": "FreeLance Household",
+      "path": "packs/freelance-household",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-weapons",
+      "label": "FreeLance Weapons",
+      "path": "packs/freelance-weapons",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-armor-defense",
+      "label": "FreeLance Armor & Defense",
+      "path": "packs/freelance-armor-defense",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-meds-chems",
+      "label": "FreeLance Meds and Chems",
+      "path": "packs/freelance-meds-chems",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-chrome",
+      "label": "FreeLance Chrome",
+      "path": "packs/freelance-chrome",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-tech",
+      "label": "FreeLance Tech",
+      "path": "packs/freelance-tech",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "freelance-vehicles",
+      "label": "FreeLance Vehicles",
+      "path": "packs/freelance-vehicles",
+      "type": "Item",
+      "system": "custom-system-builder",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "url": "https://github.com/davidrquillen-glitch/freelance-rpg",
+  "manifest": "https://github.com/davidrquillen-glitch/freelance-rpg/releases/latest/download/module.json",
+  "download": "https://github.com/davidrquillen-glitch/freelance-rpg/releases/download/v0.3.0/freelance-rpg-v0.3.0.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "bugs": "https://github.com/davidrquillen-glitch/freelance-rpg/issues",
+  "changelog": "https://github.com/davidrquillen-glitch/freelance-rpg/releases"
+}
